@@ -36,8 +36,8 @@ first). Your job: process open Renovate PRs safely and report crisply.
 
 ## Repo-specific risk list
 
-- `@types/node` in `functions/`: keep it on the major matching the Node 22
-  runtime (`~22.x`); treat bumps to a major beyond the runtime (v26+) as
+- `@types/node` in `functions/`: keep it on the major matching the Node 24
+  runtime (`~24.x`); treat bumps to a major beyond the runtime (v25+) as
   needs-human. The functions build (`tsc`) is the decisive check.
 - `firebase` (frontend) and `@firebase/rules-unit-testing` must move together
   (v11 ↔ v4, v12 ↔ v5). A major of one without the other fails `npm ci`.
@@ -61,6 +61,10 @@ first). Your job: process open Renovate PRs safely and report crisply.
   and runs the real admin SDK against the Firestore emulator. Unit tests mock
   Firestore, so they say nothing about these. For majors, still read release
   notes for runtime/deploy changes no test can see.
+- `typescript` majors are gated on `typescript-eslint`'s peer range
+  (`typescript@<6.1.0` as of 8.76). Until a typescript-eslint release widens
+  it, the PR fails `renovate/artifacts` + `npm ci` — hold, don't force it with
+  overrides/`--legacy-peer-deps`. Renovate re-resolves it as plugins update.
 - Unused deps `openweather-api-node` and `firebase-functions-test`: updates to
   these are zero-risk; note that removing them entirely is the better fix.
 - ESLint majors: both packages now use flat config (`eslint.config.*`), so
