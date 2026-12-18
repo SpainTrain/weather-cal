@@ -30,6 +30,7 @@ inside the relevant package (`cd functions` or `cd frontend`):
 | `npm run test:coverage` | coverage report (report-only, no thresholds) |
 | `npm run test:rules` (repo root) | Firestore rules suite — wraps the frontend suite in `firebase emulators:exec` |
 | `npm run test:e2e` (repo root) | Functions end-to-end suite — built `lib/` + real firebase-admin against the Firestore emulator (`demo-` project, offline-only) |
+| `npm run test:smoke` (frontend) | Production-bundle smoke — `vite build` + `vite preview` in headless Chromium, all non-localhost requests blocked (`npx playwright install chromium` once) |
 
 The Firebase CLI is a **root devDependency** (root `package.json`,
 Renovate-managed) — use `npx firebase` or the root npm scripts
@@ -50,8 +51,8 @@ Renovate-managed) — use `npx firebase` or the root npm scripts
 ## Testing conventions
 
 - Tests live **outside `src/`** (`functions/test/`, `functions/test-e2e/`,
-  `frontend/test/`, `frontend/test-rules/`) so the build tsconfigs never see
-  them.
+  `frontend/test/`, `frontend/test-rules/`, `frontend/test-smoke/`) so the
+  build tsconfigs never see them.
 - Explicit `import { describe, it, expect, vi } from 'vitest'` — no globals.
 - Shared backend fixture: `functions/test/fixtures/open-weather.ts`.
 - Firestore access is tested against an in-memory admin-SDK fake
@@ -65,6 +66,11 @@ Renovate-managed) — use `npx firebase` or the root npm scripts
   the emulator or with a non-`demo-` project.
 - Frontend tests must never import `src/main.tsx` (top-level DOM access) or
   `src/App.tsx` (FullStory init at render).
+- Because of that, `frontend/test-smoke/` (Playwright) is the only check that
+  the shipped bundle boots — the functional test for React, MUI/emotion,
+  firebase, vite and lockfile bumps. It builds into `dist-smoke/` with dummy
+  `VITE_*` config (`playwright.config.ts`) and aborts every non-localhost
+  request; stub a Google API with `page.route` only when a flow needs it.
 - RTL auto-cleanup doesn't run (no vitest globals) — test files call
   `cleanup()` in `afterEach` explicitly.
 

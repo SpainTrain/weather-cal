@@ -26,6 +26,6 @@ mise run setup               # npm ci in all three packages
 mise run check               # everything CI checks: lint, build, all test suites
 ```
 
-`mise tasks` lists the rest (`test`, `test:rules`, `test:e2e`, `emulators`, `deploy*`). Without mise, the underlying npm equivalents work directly — see `mise.toml` for the mapping.
+`mise tasks` lists the rest (`test`, `test:rules`, `test:e2e`, `test:smoke`, `emulators`, `deploy*`). Without mise, the underlying npm equivalents work directly — see `mise.toml` for the mapping.
 
-CI runs lint, build, and tests for both packages plus the rules suite and the functions end-to-end suite (built function + real Firestore emulator) on every push and PR, so a green check on a Renovate PR means it's safe to merge.
+CI runs lint, build, and tests for both packages plus the rules suite, the functions end-to-end suite (built function + real Firestore emulator), and a production-bundle smoke test (headless Chromium) on every push and PR, so a green check on a Renovate PR means it's safe to merge.

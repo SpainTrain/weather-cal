@@ -59,6 +59,9 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
+      # Boot the production bundle in headless Chromium (hermetic: no network)
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:smoke
 
   rules:
     runs-on: ubuntu-latest
