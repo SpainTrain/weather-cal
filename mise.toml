@@ -32,9 +32,13 @@ run = "npm run test:e2e"
 # Both suites start a Firestore emulator on the same port; never run them at once
 wait_for = ["test:rules"]
 
+[tasks."test:smoke"]
+description = "Boot the production frontend bundle in headless Chromium"
+run = "npm --prefix frontend run test:smoke"
+
 [tasks.check]
-description = "Everything CI checks: lint, build, tests, rules, functions e2e"
-depends = ["lint", "build", "test", "test:rules", "test:e2e"]
+description = "Everything CI checks: lint, build, tests, rules, functions e2e, bundle smoke"
+depends = ["lint", "build", "test", "test:rules", "test:e2e", "test:smoke"]
 
 [tasks.emulators]
 description = "Start the full local emulator suite"

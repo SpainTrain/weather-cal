@@ -45,6 +45,12 @@ first). Your job: process open Renovate PRs safely and report crisply.
   PRs together or expect install failures.
 - `@mui/material` majors: watch for Grid API renames — the
   `CalendarDirections` render test is the canary.
+- Frontend runtime deps (`react`/`react-dom`, MUI/emotion, `firebase`,
+  `@fullstory/browser`, `vite`, `@vitejs/*`) and lockfile maintenance: the
+  bundle smoke test (`npm run test:smoke`, in the `frontend` CI job) is the
+  functional test — unit tests never load `App.tsx`/`main.tsx`, so a bundle
+  that white-screens passes them. It does not cover the signed-in view or
+  Google Maps; those stay on the manual checklist.
 - `firebase-tools` is a root-package devDependency (Renovate-managed). Its
   majors are usually mechanical, but the emulator/deploy surface is what
   matters — the `rules` CI job is the functional test; historic gotcha:

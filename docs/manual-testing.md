@@ -23,6 +23,11 @@ npx firebase emulators:start --only hosting    # open http://localhost:5000
 
 Keep the devtools console open throughout — it should stay clean.
 
+CI's bundle smoke test (`npm --prefix frontend run test:smoke`) already proves
+the production bundle boots to the signed-out page and starts the Google
+redirect, with every external call blocked. This stage is for what it can't
+reach: real sign-in, the signed-in view, and Google Maps.
+
 1. **Log in with Google** — redirect completes, calendar view loads. Log out,
    log back in. *(exercises firebase auth)*
 2. **Location picker** — type a city, autocomplete suggests, selection moves
