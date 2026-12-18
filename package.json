@@ -4,6 +4,7 @@
   "scripts": {
     "emulators": "firebase emulators:start",
     "test:rules": "firebase emulators:exec --only firestore --project weather-cal-spainhower \"npm --prefix frontend run test:rules\"",
+    "test:e2e": "firebase emulators:exec --only firestore --project demo-weather-cal \"npm --prefix functions run test:e2e\"",
     "deploy": "firebase deploy",
     "deploy:functions": "firebase deploy --only functions",
     "deploy:hosting": "firebase deploy --only hosting"

@@ -21,11 +21,27 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: functions/package-lock.json
+          cache-dependency-path: |
+            package-lock.json
+            functions/package-lock.json
+      # Java + Firebase CLI (root devDependency) for the emulator-backed e2e suite
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ runner.os }}
+      - run: npm ci
+        working-directory: .
       - run: npm ci
       - run: npm run lint
       - run: npm run build
       - run: npm test
+      # Built lib/ + real firebase-admin against the Firestore emulator
+      - run: npm run test:e2e
+        working-directory: .
 
   frontend:
     runs-on: ubuntu-latest
