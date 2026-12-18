@@ -49,8 +49,12 @@ first). Your job: process open Renovate PRs safely and report crisply.
   majors are usually mechanical, but the emulator/deploy surface is what
   matters — the `rules` CI job is the functional test; historic gotcha:
   v13 rejected `engines.node: 24` entirely.
-- `firebase-admin` / `firebase-functions` majors: the handler test covers the
-  wiring, but read release notes for runtime/deploy changes the tests can't see.
+- `firebase-admin` / `firebase-functions` / `ical-generator` / `zod` bumps and
+  lockfile maintenance: the functions e2e suite (`npm run test:e2e`, part of
+  the `functions` CI job) is the functional test — it loads the built `lib/`
+  and runs the real admin SDK against the Firestore emulator. Unit tests mock
+  Firestore, so they say nothing about these. For majors, still read release
+  notes for runtime/deploy changes no test can see.
 - Unused deps `openweather-api-node` and `firebase-functions-test`: updates to
   these are zero-risk; note that removing them entirely is the better fix.
 - ESLint majors: both packages now use flat config (`eslint.config.*`), so

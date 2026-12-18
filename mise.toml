@@ -26,9 +26,15 @@ run = ["npm --prefix functions test", "npm --prefix frontend test"]
 description = "Firestore security-rules suite (starts the emulator)"
 run = "npm run test:rules"
 
+[tasks."test:e2e"]
+description = "Functions e2e: built lib/ + firebase-admin against the Firestore emulator"
+run = "npm run test:e2e"
+# Both suites start a Firestore emulator on the same port; never run them at once
+wait_for = ["test:rules"]
+
 [tasks.check]
-description = "Everything CI checks: lint, build, tests, rules"
-depends = ["lint", "build", "test", "test:rules"]
+description = "Everything CI checks: lint, build, tests, rules, functions e2e"
+depends = ["lint", "build", "test", "test:rules", "test:e2e"]
 
 [tasks.emulators]
 description = "Start the full local emulator suite"

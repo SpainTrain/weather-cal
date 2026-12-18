@@ -29,10 +29,11 @@ inside the relevant package (`cd functions` or `cd frontend`):
 | `npm test` | fast Vitest suite, no emulator needed |
 | `npm run test:coverage` | coverage report (report-only, no thresholds) |
 | `npm run test:rules` (repo root) | Firestore rules suite — wraps the frontend suite in `firebase emulators:exec` |
+| `npm run test:e2e` (repo root) | Functions end-to-end suite — built `lib/` + real firebase-admin against the Firestore emulator (`demo-` project, offline-only) |
 
 The Firebase CLI is a **root devDependency** (root `package.json`,
 Renovate-managed) — use `npx firebase` or the root npm scripts
-(`emulators`, `test:rules`, `deploy*`); no global install.
+(`emulators`, `test:rules`, `test:e2e`, `deploy*`); no global install.
 
 ## Workflow: everything through PR
 
@@ -48,13 +49,20 @@ Renovate-managed) — use `npx firebase` or the root npm scripts
 
 ## Testing conventions
 
-- Tests live **outside `src/`** (`functions/test/`, `frontend/test/`,
-  `frontend/test-rules/`) so the build tsconfigs never see them.
+- Tests live **outside `src/`** (`functions/test/`, `functions/test-e2e/`,
+  `frontend/test/`, `frontend/test-rules/`) so the build tsconfigs never see
+  them.
 - Explicit `import { describe, it, expect, vi } from 'vitest'` — no globals.
 - Shared backend fixture: `functions/test/fixtures/open-weather.ts`.
 - Firestore access is tested against an in-memory admin-SDK fake
   (`functions/test/firestore.test.ts`) — the doc-ID format tests pin the
   cache-key scheme; don't "fix" them casually.
+- `functions/test-e2e/` is the functional check for backend runtime deps
+  (firebase-admin, firebase-functions, ical-generator, zod, lockfile
+  maintenance): it `require`s the **built** `lib/index.js` like Cloud
+  Functions does and stubs only the OpenWeather `fetch`. Seed and assert via
+  the emulator REST API, never the SDK under test. It refuses to run outside
+  the emulator or with a non-`demo-` project.
 - Frontend tests must never import `src/main.tsx` (top-level DOM access) or
   `src/App.tsx` (FullStory init at render).
 - RTL auto-cleanup doesn't run (no vitest globals) — test files call

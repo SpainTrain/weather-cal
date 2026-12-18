@@ -41,6 +41,11 @@ test user), the real OpenWeather API via `functions/.secret.local`, and the
 real iCal serialization path. This catches real-API-shape surprises without
 touching production.
 
+CI already automates this flow with a stubbed OpenWeather response
+(`npm run test:e2e`: built function + real admin SDK + Firestore emulator), so
+what this stage adds is the **real OpenWeather response shape**. It matters most
+when the OpenWeather API or the response schemas change.
+
 The Firebase CLI is a root devDependency (Renovate-managed; v13 and older
 reject the `engines.node: 24` pin). Run `npm ci` at the repo root once, then
 use `npx firebase` (or the root npm scripts) for all CLI commands.
