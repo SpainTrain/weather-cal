@@ -2,14 +2,15 @@
 
 Firebase app serving subscribable weather-forecast calendars (iCal). Live at
 [calendars.raodix.com](https://calendars.raodix.com). Two **independent** npm
-packages — there is no root package.json, no workspaces:
+packages, no workspaces (the root `package.json` only holds the Firebase CLI
+and emulator/deploy scripts):
 
-- `functions/` — Cloud Functions Gen 2 (Node 22, CommonJS TypeScript 5.9).
+- `functions/` — Cloud Functions Gen 2 (Node 24, CommonJS TypeScript 5.9).
   One HTTP function, `forecast`: `GET /forecast?calid=<uid>` returns an `.ics`
   calendar. Flow: `index.ts` → `getUserRecord` (Firestore) →
   `getWeatherForecast` (Firestore day-cache, else OpenWeather One Call 3.0) →
   `openWeatherDayToEvent` → ical-generator.
-- `frontend/` — Vite 6 + React 18 + TypeScript 5.6 + MUI 6 SPA. Google
+- `frontend/` — Vite 8 + React 19 + TypeScript 5.9 + MUI 9 SPA. Google
   sign-in, location picker (Google Maps), units toggle, webcal URL copy.
 - Root — `firebase.json` (hosting rewrites `/forecast` → function; predeploy
   runs lint+build), `firestore.rules` (the app's primary security control),
@@ -76,15 +77,15 @@ Renovate-managed) — use `npx firebase` or the root npm scripts
 
 ## Gotchas
 
-- `functions/` keeps `@types/node` on the major matching the Node 22 runtime
-  (`~22.x`). Majors beyond the runtime (v26+) have historically broken the
-  build; let CI be the judge on any `@types/node` bump.
+- `functions/` keeps `@types/node` on the major matching the Node 24 runtime
+  (`~24.x`, `engines.node: 24`). Majors beyond the runtime have historically
+  broken the build; let CI be the judge on any `@types/node` bump.
 - Both packages use ESLint flat config (`eslint.config.*`). The functions
   config ignores `lib`, `generated`, and `test` — test files belong to no
   tsconfig project and must stay out of type-aware linting.
 - `functions/eslint.config.mjs` limits linting to `**/*.ts`, so
   `vitest.config.mts` is intentionally not linted.
-- Rules tests need Java + the Firebase CLI (v13 pinned in CI) and read
+- Rules tests need Java + the Firebase CLI (root devDependency, v15) and read
   `firestore.rules` from the repo root.
 - `openweather-api-node` and `firebase-functions-test` are unused deps kept to
   avoid prod-dependency churn; a cleanup PR is a known follow-up.
