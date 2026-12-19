@@ -30,11 +30,11 @@
     "@types/eslint": "~9.6.1",
     "@types/lodash": "~4.17.15",
     "@types/node": "~24.13.0",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@vitest/coverage-v8": "^5.0.0",
     "eslint": "^10.0.0",
     "typescript": "~5.9.0",
     "typescript-eslint": "^8.66.0",
-    "vitest": "^4.1.10"
+    "vitest": "^5.0.0"
   },
   "private": true
 }
