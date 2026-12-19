@@ -10,6 +10,6 @@
     "deploy:hosting": "firebase deploy --only hosting"
   },
   "devDependencies": {
-    "firebase-tools": "^15.25.1"
+    "firebase-tools": "^16.0.0"
   }
 }
