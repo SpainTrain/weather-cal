@@ -86,7 +86,8 @@ Renovate-managed) — use `npx firebase` or the root npm scripts
 - `functions/eslint.config.mjs` limits linting to `**/*.ts`, so
   `vitest.config.mts` is intentionally not linted.
 - Rules tests need Java + the Firebase CLI (root devDependency, v15) and read
-  `firestore.rules` from the repo root.
+  `firestore.rules` from the repo root. firebase-tools 16+ raises the Java
+  requirement to 25 (`mise.toml` + CI `setup-java`).
 - Secrets: functions read `OPEN_WEATHER_KEY` via `defineSecret`; local value in
   gitignored `functions/.secret.local`. Frontend env via `VITE_*` vars
   (`frontend/.env.example`).

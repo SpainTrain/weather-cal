@@ -54,7 +54,10 @@ first). Your job: process open Renovate PRs safely and report crisply.
 - `firebase-tools` is a root-package devDependency (Renovate-managed). Its
   majors are usually mechanical, but the emulator/deploy surface is what
   matters — the `rules` CI job is the functional test; historic gotcha:
-  v13 rejected `engines.node: 24` entirely.
+  v13 rejected `engines.node: 24` entirely. firebase-tools 16+ needs Java 25
+  for the emulators, so a firebase-tools 16 PR will fail `rules`/`functions`
+  until Java is bumped to 25 in both `mise.toml` and `.github/workflows/ci.yml`;
+  that bump is a human-approved edit, so recommend `needs-human`.
 - `firebase-admin` / `firebase-functions` / `ical-generator` / `zod` bumps and
   lockfile maintenance: the functions e2e suite (`npm run test:e2e`, part of
   the `functions` CI job) is the functional test — it loads the built `lib/`
