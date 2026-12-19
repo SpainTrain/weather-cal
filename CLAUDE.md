@@ -87,8 +87,6 @@ Renovate-managed) — use `npx firebase` or the root npm scripts
   `vitest.config.mts` is intentionally not linted.
 - Rules tests need Java + the Firebase CLI (root devDependency, v15) and read
   `firestore.rules` from the repo root.
-- `openweather-api-node` and `firebase-functions-test` are unused deps kept to
-  avoid prod-dependency churn; a cleanup PR is a known follow-up.
 - Secrets: functions read `OPEN_WEATHER_KEY` via `defineSecret`; local value in
   gitignored `functions/.secret.local`. Frontend env via `VITE_*` vars
   (`frontend/.env.example`).
